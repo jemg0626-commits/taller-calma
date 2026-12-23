@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8F9FA">
+<title>Mi Taller de Calma y Enfoque · Guía Visual</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --stage-bg: #F8F9FA;
+    --card-bg: #FFFFFF;
+    --card-hover: #F1F3F4;
+    --text: #1B1C1D;
+    --text-sec: #575B5F;
+    --line: #C4C7C5;
+    --line-soft: #E3E6E8;
+    --blue: #1A73E8;
+    --blue-soft: rgba(26, 115, 232, 0.14);
+    --orange: #FA903E;
+    --orange-soft: rgba(250, 144, 62, 0.16);
+    --green: #81C995;
+    --green-text: #1E6B38;
+    --green-soft: rgba(129, 201, 149, 0.22);
+    --amber-text: #9A4E0F;
+    --amber-soft: rgba(250, 144, 62, 0.18);
+    --cyan: #12B5CB;
+    --fig-body: #3C4043;
+    --fig-fill: #E8EAED;
+    --fig-skin: #F1F3F4;
+    --pill-bg: #FFFFFF;
+    --pill-border: #DADCE0;
+    --btn-text: #FFFFFF;
+    --transition-speed: 0.22s;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141414;
+      --stage-bg: #1E2022;
+      --card-bg: #1B1D1F;
+      --card-hover: #26292C;
+      --text: #FFFFFF;
+      --text-sec: #A2A9B0;
+      --line: #4A5050;
+      --line-soft: #2E3235;
+      --blue: #5B9DF9;
+      --blue-soft: rgba(91, 157, 249, 0.2);
+      --orange: #FA903E;
+      --orange-soft: rgba(250, 144, 62, 0.22);
+      --green: #81C995;
+      --green-text: #9FE0B0;
+      --green-soft: rgba(129, 201, 149, 0.18);
+      --amber-text: #FBB478;
+      --amber-soft: rgba(250, 144, 62, 0.2);
+      --cyan: #24C4D8;
+      --fig-body: #D2D6DA;
+      --fig-fill: #2B2F33;
+      --fig-skin: #34393E;
+      --pill-bg: #24272A;
+      --pill-border: #3D4247;
+      --btn-text: #0D1117;
+    }
+  }
+
+  [data-calm="true"] {
+    --blue: #6F8AA6;
+    --blue-soft: rgba(111, 138, 166, 0.16);
+    --orange: #B89378;
+    --orange-soft: rgba(184, 147, 120, 0.16);
+    --green: #8AA896;
+    --green-text: #4F6B5A;
+    --green-soft: rgba(138, 168, 150, 0.16);
+    --amber-text: #7A6352;
+    --amber-soft: rgba(184, 147, 120, 0.16);
+    --cyan: #769BA3;
+    --transition-speed: 0.45s;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 14px 12px 24px;
+  }
+
+  .wrapper { max-width: 780px; margin: 0 auto; }
+
+  .viz-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 14px;
+    line-height: 1.35;
+  }
+  .viz-title b { font-weight: 700; }
+
+  .reduced-motion-banner {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-sec);
+    background: var(--stage-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .reduced-motion-banner.visible { display: flex; }
+
+  .exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .ex-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 76px;
+    padding: 10px 12px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--line-soft);
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+    transition: border-color var(--transition-speed), background var(--transition-speed);
+  }
+  .ex-btn:hover { background: var(--card-hover); border-color: var(--line); }
+  .ex-btn.active { border-color: var(--blue); background: var(--blue-soft); }
+
+  .ex-btn-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .ex-icon { width: 22px; height: 22px; flex-shrink: 0; color: var(--text-sec); }
+  .ex-btn.active .ex-icon { color: var(--blue); }
+
+  .zone-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .zone-verde { background: var(--green-soft); color: var(--green-text); }
+  .zone-ambar { background: var(--amber-soft); color: var(--amber-text); }
+  .ex-name { font-size: 0.88rem; font-weight: 600; line-height: 1.2; }
+
+  .stage-card {
+    background: var(--stage-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    height: 326px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .stage-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px 14px 0;
+    gap: 10px;
+  }
+
+  .status-cluster { display: flex; flex-direction: column; gap: 4px; min-width: 112px; }
+
+  .stage-zone-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 99px;
+    width: fit-content;
+  }
+  .stage-zone-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .stage-meta { font-size: 0.72rem; color: var(--text-sec); padding-left: 2px; }
+
+  .instruction-pill {
+    background: var(--pill-bg);
+    border: 1.5px solid var(--pill-border);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-align: center;
+    max-width: 340px;
+  }
+  .instruction-pill.active-phase { border-color: var(--blue); }
+  .instruction-pill.done-phase { border-color: var(--green); }
+
+  .timer-box { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 68px; }
+  .timer-svg { width: 58px; height: 58px; display: block; }
+  .timer-label { font-size: 0.75rem; font-weight: 600; color: var(--text-sec); font-variant-numeric: tabular-nums; }
+
+  .stage-svg-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+    padding: 0 12px;
+  }
+  #demo-svg { width: 100%; height: 100%; max-width: 560px; max-height: 224px; display: block; overflow: visible; }
+
+  .stage-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px 10px;
+    min-height: 30px;
+    flex-wrap: wrap;
+  }
+  .stage-chip {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-sec);
+    background: var(--pill-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 99px;
+    padding: 3px 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  .controls-area { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .primary-controls { display: flex; gap: 10px; align-items: stretch; }
+
+  .btn-primary {
+    flex: 1;
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--blue);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 18px;
+  }
+
+  .btn-secondary {
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 16px;
+    white-space: nowrap;
+  }
+
+  .settings-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--stage-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 4px 6px;
+    min-height: 44px;
+  }
+  .group-label { font-size: 0.76rem; font-weight: 600; color: var(--text-sec); padding: 0 4px 0 6px; }
+  .seg-group { display: inline-flex; gap: 3px; }
+  .seg-btn {
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-sec);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg-btn.active { background: var(--card-bg); color: var(--blue); border-color: var(--line-soft); }
+
+  .toggles-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .toggle-pill {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line-soft);
+    background: var(--card-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle-pill[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+  .switch-track { width: 30px; height: 18px; border-radius: 99px; background: var(--line); position: relative; flex-shrink: 0; }
+  .toggle-pill[aria-pressed="true"] .switch-track { background: var(--blue); }
+  .switch-thumb { width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; position: absolute; top: 2px; left: 2px; transition: transform 0.18s; }
+  .toggle-pill[aria-pressed="true"] .switch-thumb { transform: translateX(12px); }
+
+  .adult-guide {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--stage-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .adult-guide-content { font-size: 0.86rem; color: var(--text-sec); line-height: 1.5; }
+  .adult-guide-content strong { color: var(--text); }
+
+  .footer-note { font-size: 0.76rem; color: var(--text-sec); text-align: center; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    .exercise-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stage-card { height: 348px; }
+    .stage-header { flex-wrap: wrap; padding: 10px 10px 0; }
+    .instruction-pill { order: 3; width: 100%; max-width: none; font-size: 0.88rem; }
+    .primary-controls { flex-wrap: wrap; }
+    .btn-primary { width: 100%; flex: none; }
+    .btn-secondary { flex: 1; }
+    .settings-row { flex-direction: column; align-items: stretch; }
+    .control-group { justify-content: space-between; }
+    .toggles-group { display: grid; grid-template-columns: 1fr 1fr; }
+    .toggle-pill { justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper" id="appRoot" data-calm="false">
+  <h1 class="viz-title"><b>Mi Taller de Calma y Enfoque</b> · Guía Visual en Movimiento</h1>
+
+  <div class="reduced-motion-banner" id="reducedMotionBanner" role="status">
+    <span>Movimiento reducido detectado. Puedes usar <b>«Paso siguiente»</b> para ver cada postura sin animación continua.</span>
+  </div>
+
+  <div class="exercise-grid" role="tablist" aria-label="Seleccionar ejercicio">
+    <button class="ex-btn active" role="tab" aria-selected="true" data-ex="marcha">
+      <div class="ex-btn-top">
+        <span class="zone-tag zone-verde">Ficha 08 · Verde</span>
+      </div>
+      <span class="ex-name">Marcha Cruzada</span>
+    </button>
+
+    <button class="ex-btn" role="tab" aria-selected="false" data-ex="ocho">
+      <div class="ex-btn-top">
+        <span class="zone-tag zone-verde">Ficha 10 · Verde</span>
+      </div>
+      <span class="ex-name">El Ocho Perezoso</span>
+    </button>
+
+    <button class="ex-btn" role="tab" aria-selected="false" data-ex="globo">
+      <div class="ex-btn-top">
+        <span class="zone-tag zone-ambar">Ficha 04 · Ámbar</span>
+      </div>
+      <span class="ex-name">Suspiro del Globo</span>
+    </button>
+
+    <button class="ex-btn" role="tab" aria-selected="false" data-ex="mariposa">
+      <div class="ex-btn-top">
+        <span class="zone-tag zone-ambar">Ficha 06 · Ámbar</span>
+      </div>
+      <span class="ex-name">Abrazo Mariposa</span>
+    </button>
+  </div>
+
+  <div class="stage-card" aria-live="polite">
+    <div class="stage-header">
+      <div class="status-cluster">
+        <span class="stage-zone-pill zone-verde" id="stageZonePill">
+          <span class="stage-zone-dot" id="stageZoneDot" style="background: var(--green);"></span>
+          <span id="stageZoneText">Zona Verde</span>
+        </span>
+        <span class="stage-meta" id="stageStateText">Detenido · Sin autoplay</span>
+      </div>
+
+      <div class="instruction-pill" id="instructionPill">Pulsa Iniciar para ver</div>
+
+      <div class="timer-box" title="Temporizador visual">
+        <svg class="timer-svg" viewBox="0 0 64 64" aria-label="Temporizador visual">
+          <circle cx="32" cy="32" r="27" fill="var(--pill-bg)" stroke="var(--line-soft)" stroke-width="2"></circle>
+          <path id="timerWedge" d="" fill="var(--cyan)" opacity="0.85"></path>
+          <circle cx="32" cy="32" r="3" fill="var(--text)"></circle>
+        </svg>
+        <span class="timer-label" id="timerLabel">30 s</span>
+      </div>
+    </div>
+
+    <div class="stage-svg-wrap">
+      <svg id="demo-svg" viewBox="0 0 560 226" role="img" aria-label="Demostración visual del ejercicio"></svg>
+    </div>
+
+    <div class="stage-footer-bar" id="stageFooterBar"></div>
+  </div>
+
+  <div class="controls-area">
+    <div class="primary-controls">
+      <button class="btn-primary" id="playPauseBtn" type="button">
+        <span id="playBtnText">Iniciar demostración</span>
+      </button>
+      <button class="btn-secondary" id="stepBtn" type="button">Paso siguiente</button>
+      <button class="btn-secondary" id="resetBtn" type="button">Reiniciar</button>
+    </div>
+
+    <div class="settings-row">
+      <div class="control-group" role="group" aria-label="Velocidad">
+        <span class="group-label">Velocidad</span>
+        <div class="seg-group">
+          <button class="seg-btn" data-speed="0.5" type="button">Lento (0.5×)</button>
+          <button class="seg-btn active" data-speed="1" type="button">Normal (1×)</button>
+        </div>
+      </div>
+
+      <div class="control-group" role="group" aria-label="Edad">
+        <span class="group-label">Edad</span>
+        <div class="seg-group">
+          <button class="seg-btn" data-age="3-5" type="button">3–5 años</button>
+          <button class="seg-btn active" data-age="6-12" type="button">6–12 años</button>
+        </div>
+      </div>
+
+      <div class="toggles-group">
+        <button class="toggle-pill" id="mirrorToggle" type="button" aria-pressed="true">
+          <span>Modo Espejo</span>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </button>
+        <button class="toggle-pill" id="calmToggle" type="button" aria-pressed="false">
+          <span>Modo Calma</span>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="adult-guide">
+    <div class="adult-guide-content" id="adultGuideText"></div>
+  </div>
+
+  <p class="footer-note">Sin anuncios · Sin registro · Funciona sin conexión tras la primera visita</p>
+</div>
+
+<script>
+(function() {
+  // Registrar Service Worker para modo sin conexión
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  // Screen Wake Lock API: mantiene la pantalla encendida durante el ejercicio
+  let wakeLock = null;
+  async function requestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+    } catch (e) {}
+  }
+  async function releaseWakeLock() {
+    if (!wakeLock) return;
+    try {
+      await wakeLock.release();
+    } catch (e) {}
+    wakeLock = null;
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && state.playing) {
+      requestWakeLock();
+    }
+  });
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.getElementById('reducedMotionBanner').classList.add('visible');
+  }
+
+  const exercises = {
+    marcha: {
+      id: 'marcha', code: '08', zone: 'Verde', zoneClass: 'zone-verde',
+      duration: 30, cycleSec: 4.4, readyText: 'Toca rodilla opuesta despacio',
+      adultGuide: '<strong>Guía para el adulto:</strong> Realicen el cruce despacio; los ojos siguen la mano que cruza el centro. En <b>Modo Espejo</b> el niño puede imitarte de frente sin confundir izquierda y derecha.',
+      steps: [
+        { phase: 0.0, label: 'Postura inicial firme' },
+        { phase: 0.25, label: 'Toca rodilla opuesta (azul)' },
+        { phase: 0.5, label: 'Baja despacio al centro' },
+        { phase: 0.75, label: 'Toca rodilla opuesta (naranja)' }
+      ]
+    },
+    ocho: {
+      id: 'ocho', code: '10', zone: 'Verde', zoneClass: 'zone-verde',
+      duration: 30, cycleSec: 6.0, readyText: 'Inicia al centro, sube izquierda',
+      adultGuide: '<strong>Guía para el adulto:</strong> Estiren un brazo al frente dibujando un ∞ grande en el aire. La cabeza queda quieta y solo los ojos siguen el punto.',
+      steps: [
+        { phase: 0.0, label: 'Inicia justo en el centro' },
+        { phase: 0.16, label: 'Sube suave a la izquierda' },
+        { phase: 0.35, label: 'Baja y vuelve al centro' },
+        { phase: 0.66, label: 'Sube suave a la derecha' },
+        { phase: 0.85, label: 'Cierra el ocho al centro' }
+      ]
+    },
+    globo: {
+      id: 'globo', code: '04', zone: 'Ámbar', zoneClass: 'zone-ambar',
+      duration: 45,
+      timings: {
+        '3-5': { inhale1: 2.0, inhale2: 1.0, exhale: 3.5 },
+        '6-12': { inhale1: 3.0, inhale2: 1.0, exhale: 5.5 }
+      },
+      readyText: 'Inhala por nariz en 2 tiempos',
+      adultGuide: '<strong>Guía para el adulto:</strong> Doble inhalación nasal suave (sin retener aire) y exhalación larga por la boca. No practicar cerca del agua ni en vehículos; detener si hay mareo.',
+      steps: [
+        { phase: 0.0, label: 'Globo listo para iniciar' },
+        { phase: 0.22, label: '1. Inhala por nariz (70%)' },
+        { phase: 0.42, label: '2. Sorbito extra nasal (100%)' },
+        { phase: 0.75, label: '3. Suelta lento por boca' }
+      ]
+    },
+    mariposa: {
+      id: 'mariposa', code: '06', zone: 'Ámbar', zoneClass: 'zone-ambar',
+      duration: 30, cycleSec: 2.8, readyText: 'Cruza manos y aletea lento',
+      adultGuide: '<strong>Guía para el adulto:</strong> Crucen las manos sobre el pecho enganchando los pulgares bajo las clavículas. Den toques alternos lentos y suaves acompañados de exhalación tranquila.',
+      steps: [
+        { phase: 0.0, label: 'Manos cruzadas en el pecho' },
+        { phase: 0.25, label: 'Toque suave ala izquierda' },
+        { phase: 0.75, label: 'Toque suave ala derecha' }
+      ]
+    }
+  };
+
+  // Mapa de códigos de ficha del libro -> ejercicio
+  const qrMap = {
+    '08': 'marcha', '8': 'marcha', 'marcha': 'marcha',
+    '10': 'ocho', 'ocho': 'ocho',
+    '04': 'globo', '4': 'globo', 'globo': 'globo',
+    '06': 'mariposa', '6': 'mariposa', 'mariposa': 'mariposa'
+  };
+
+  const state = {
+    currentId: 'marcha', playing: false, finished: false,
+    speed: 1, age: '6-12', mirror: true, calm: false,
+    elapsed: 0, cycleTime: 0, manualStepIndex: 0, isManualMode: false,
+    lastFrameTs: null, rafId: null
+  };
+
+  const appRoot = document.getElementById('appRoot');
+  const demoSvg = document.getElementById('demo-svg');
+  const instructionPill = document.getElementById('instructionPill');
+  const stageZonePill = document.getElementById('stageZonePill');
+  const stageZoneDot = document.getElementById('stageZoneDot');
+  const stageZoneText = document.getElementById('stageZoneText');
+  const stageStateText = document.getElementById('stageStateText');
+  const stageFooterBar = document.getElementById('stageFooterBar');
+  const timerWedge = document.getElementById('timerWedge');
+  const timerLabel = document.getElementById('timerLabel');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const playBtnText = document.getElementById('playBtnText');
+  const stepBtn = document.getElementById('stepBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const mirrorToggle = document.getElementById('mirrorToggle');
+  const calmToggle = document.getElementById('calmToggle');
+  const adultGuideText = document.getElementById('adultGuideText');
+  const exButtons = document.querySelectorAll('.ex-btn');
+  const speedButtons = document.querySelectorAll('[data-speed]');
+  const ageButtons = document.querySelectorAll('[data-age]');
+
+  const easeInOutSine = (t) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, t)));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  function updateTimerVisual(remaining, total) {
+    const frac = Math.max(0, Math.min(1, remaining / total));
+    const cx = 32, cy = 32, r = 24;
+    if (frac <= 0.002) {
+      timerWedge.setAttribute('d', '');
+    } else if (frac >= 0.998) {
+      timerWedge.setAttribute('d', `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.01} ${cy - r} Z`);
+    } else {
+      const angle = frac * Math.PI * 2;
+      const endX = cx + r * Math.sin(angle);
+      const endY = cy - r * Math.cos(angle);
+      const largeArc = frac > 0.5 ? 1 : 0;
+      timerWedge.setAttribute('d', `M ${cx} ${cy} L ${cx} ${cy - r} A ${r} ${r} 0 ${largeArc} 1 ${endX.toFixed(2)} ${endY.toFixed(2)} Z`);
+    }
+    timerLabel.textContent = `${Math.ceil(remaining)} s`;
+  }
+
+  function updateStageFooter() {
+    const ex = exercises[state.currentId];
+    if (ex.id === 'marcha') {
+      stageFooterBar.innerHTML = `
+        <span class="stage-chip"><span class="chip-dot" style="background:var(--blue)"></span>Mano izq. + Rodilla der.</span>
+        <span class="stage-chip"><span class="chip-dot" style="background:var(--orange)"></span>Mano der. + Rodilla izq.</span>
+      `;
+    } else if (ex.id === 'ocho') {
+      stageFooterBar.innerHTML = `<span class="stage-chip"><span class="chip-dot" style="background:var(--blue)"></span>Inicio al centro → sube izquierda</span>`;
+    } else if (ex.id === 'globo') {
+      const t = ex.timings[state.age];
+      stageFooterBar.innerHTML = `<span class="stage-chip"><span class="chip-dot" style="background:var(--blue)"></span>${state.age} años: ${t.inhale1}s + ${t.inhale2}s inhalar · ${t.exhale}s exhalar</span>`;
+    } else if (ex.id === 'mariposa') {
+      stageFooterBar.innerHTML = `<span class="stage-chip"><span class="chip-dot" style="background:var(--orange)"></span>Aleteo bilateral alterno lento</span>`;
+    }
+  }
+
+  function buildStageSVG() {
+    const id = state.currentId;
+    if (id === 'marcha') {
+      demoSvg.innerHTML = `
+        <g>
+          <line x1="280" y1="10" x2="280" y2="216" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="5 5"/>
+          <text id="sideLabelLeft" x="150" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-sec)"></text>
+          <text id="sideLabelRight" x="410" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-sec)"></text>
+          <g id="marchaFigure">
+            <ellipse cx="280" cy="204" rx="56" ry="6" fill="var(--line-soft)"/>
+            <rect x="256" y="72" width="48" height="64" rx="20" fill="var(--fig-fill)" stroke="var(--fig-body)" stroke-width="2.5"/>
+            <circle cx="280" cy="46" r="21" fill="var(--fig-skin)" stroke="var(--fig-body)" stroke-width="2.5"/>
+            <circle id="mEyeL" cx="273" cy="44" r="2.3" fill="var(--fig-body)"/>
+            <circle id="mEyeR" cx="287" cy="44" r="2.3" fill="var(--fig-body)"/>
+            <path d="M 274 53 Q 280 57 286 53" fill="none" stroke="var(--fig-body)" stroke-width="2" stroke-linecap="round"/>
+            <line id="legLUpper" x1="266" y1="132" x2="262" y2="168" stroke="var(--fig-body)" stroke-width="8" stroke-linecap="round"/>
+            <line id="legLLower" x1="262" y1="168" x2="260" y2="198" stroke="var(--fig-body)" stroke-width="7.5" stroke-linecap="round"/>
+            <circle id="kneeL" cx="262" cy="168" r="10.5" fill="var(--orange)" stroke="var(--bg)" stroke-width="2.5"/>
+            <line id="legRUpper" x1="294" y1="132" x2="298" y2="168" stroke="var(--fig-body)" stroke-width="8" stroke-linecap="round"/>
+            <line id="legRLower" x1="298" y1="168" x2="300" y2="198" stroke="var(--fig-body)" stroke-width="7.5" stroke-linecap="round"/>
+            <circle id="kneeR" cx="298" cy="168" r="10.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2.5"/>
+            <line id="armLUpper" x1="256" y1="84" x2="228" y2="108" stroke="var(--fig-body)" stroke-width="7.5" stroke-linecap="round"/>
+            <line id="armLLower" x1="228" y1="108" x2="218" y2="134" stroke="var(--fig-body)" stroke-width="7" stroke-linecap="round"/>
+            <circle id="handL" cx="218" cy="134" r="10.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2.5"/>
+            <line id="armRUpper" x1="304" y1="84" x2="332" y2="108" stroke="var(--fig-body)" stroke-width="7.5" stroke-linecap="round"/>
+            <line id="armRLower" x1="332" y1="108" x2="342" y2="134" stroke="var(--fig-body)" stroke-width="7" stroke-linecap="round"/>
+            <circle id="handR" cx="342" cy="134" r="10.5" fill="var(--orange)" stroke="var(--bg)" stroke-width="2.5"/>
+            <circle id="contactHalo" cx="280" cy="140" r="22" fill="none" stroke="var(--blue)" stroke-width="3" opacity="0"/>
+          </g>
+        </g>`;
+    } else if (id === 'ocho') {
+      const cx = 280, cy = 148, A = 165, B = 52;
+      let pathD = '';
+      for (let i = 0; i <= 120; i++) {
+        const u = (i / 120) * Math.PI * 2;
+        const x = cx - A * Math.sin(u);
+        const y = cy - B * Math.sin(2 * u);
+        pathD += (i === 0 ? 'M ' : 'L ') + `${x.toFixed(1)} ${y.toFixed(1)} `;
+      }
+      pathD += 'Z';
+      demoSvg.innerHTML = `
+        <g>
+          <rect x="226" y="14" width="108" height="44" rx="22" fill="var(--pill-bg)" stroke="var(--line-soft)" stroke-width="1.5"/>
+          <circle cx="256" cy="36" r="14" fill="var(--bg)" stroke="var(--fig-body)" stroke-width="2.2"/>
+          <circle cx="304" cy="36" r="14" fill="var(--bg)" stroke="var(--fig-body)" stroke-width="2.2"/>
+          <circle id="pupilL" cx="256" cy="36" r="5.5" fill="var(--blue)"/>
+          <circle id="pupilR" cx="304" cy="36" r="5.5" fill="var(--blue)"/>
+          <g id="ochoTrackGroup">
+            <path d="${pathD}" fill="none" stroke="var(--line-soft)" stroke-width="14" stroke-linecap="round"/>
+            <path d="${pathD}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+            <circle cx="280" cy="148" r="6" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.5"/>
+            <circle id="ochoHalo" cx="280" cy="148" r="18" fill="var(--blue-soft)"/>
+            <circle id="ochoDot" cx="280" cy="148" r="10.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2.5"/>
+          </g>
+        </g>`;
+    } else if (id === 'globo') {
+      demoSvg.innerHTML = `
+        <g>
+          <circle cx="280" cy="108" r="82" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.65"/>
+          <circle cx="280" cy="108" r="64" fill="none" stroke="var(--line)" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.5"/>
+          <path id="balloonString" d="M 280 144 Q 274 172 282 198" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+          <circle id="balloonOuter" cx="280" cy="108" r="36" fill="var(--blue-soft)"/>
+          <circle id="balloonBody" cx="280" cy="108" r="32" fill="var(--blue)" opacity="0.88"/>
+          <text id="balloonPhaseNum" x="280" y="105" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Listo</text>
+          <text id="balloonSubText" x="280" y="122" text-anchor="middle" font-size="10.5" fill="#FFFFFF" opacity="0.92">0%</text>
+          <g transform="translate(130, 200)">
+            <rect id="phaseBar1" x="0" y="0" width="94" height="8" rx="4" fill="var(--line-soft)"/>
+            <rect id="phaseBar2" x="103" y="0" width="94" height="8" rx="4" fill="var(--line-soft)"/>
+            <rect id="phaseBar3" x="206" y="0" width="94" height="8" rx="4" fill="var(--line-soft)"/>
+          </g>
+        </g>`;
+    } else if (id === 'mariposa') {
+      demoSvg.innerHTML = `
+        <g>
+          <circle cx="280" cy="54" r="26" fill="var(--fig-skin)" stroke="var(--fig-body)" stroke-width="2.4"/>
+          <path d="M 268 53 Q 272 57 276 53 M 284 53 Q 288 57 292 53 M 274 64 Q 280 68 286 64" fill="none" stroke="var(--fig-body)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 218 198 L 224 114 Q 226 88 254 88 L 306 88 Q 334 88 336 114 L 342 198 Z" fill="var(--fig-fill)" stroke="var(--fig-body)" stroke-width="2.4"/>
+          <g id="wingLeftGroup" transform="translate(280, 134)">
+            <circle id="rippleLeft" cx="-36" cy="-6" r="24" fill="none" stroke="var(--orange)" stroke-width="2.5" opacity="0"/>
+            <path id="wingLeft" d="M -2 0 C -18 -34 -68 -36 -66 -6 C -64 14 -42 22 -28 18 C -48 26 -54 48 -32 50 C -14 52 -4 26 -2 12 Z" fill="var(--orange)" opacity="0.55" stroke="var(--orange)" stroke-width="2.2"/>
+          </g>
+          <g id="wingRightGroup" transform="translate(280, 134)">
+            <circle id="rippleRight" cx="36" cy="-6" r="24" fill="none" stroke="var(--blue)" stroke-width="2.5" opacity="0"/>
+            <path id="wingRight" d="M 2 0 C 18 -34 68 -36 66 -6 C 64 14 42 22 28 18 C 48 26 54 48 32 50 C 14 52 4 26 2 12 Z" fill="var(--blue)" opacity="0.55" stroke="var(--blue)" stroke-width="2.2"/>
+          </g>
+          <rect x="275" y="116" width="10" height="40" rx="5" fill="var(--fig-body)"/>
+          <text id="tapLabelL" x="172" y="138" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-sec)">Toque izq.</text>
+          <text id="tapLabelR" x="388" y="138" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-sec)">Toque der.</text>
+        </g>`;
+    }
+  }
+
+  function renderFrame(phase, customLabel) {
+    const id = state.currentId;
+    const ex = exercises[id];
+    if (id === 'marcha') {
+      const fig = document.getElementById('marchaFigure');
+      fig.setAttribute('transform', state.mirror ? 'translate(560, 0) scale(-1, 1)' : '');
+      document.getElementById('sideLabelLeft').textContent = state.mirror ? 'Tu izquierda' : 'Izq. modelo';
+      document.getElementById('sideLabelRight').textContent = state.mirror ? 'Tu derecha' : 'Der. modelo';
+
+      let blueAmt = 0, orangeAmt = 0, instr = ex.readyText;
+      if (phase > 0.001 && phase < 0.5) {
+        blueAmt = easeInOutSine(phase < 0.25 ? phase / 0.25 : (0.5 - phase) / 0.25);
+        instr = phase < 0.3 ? 'Toca rodilla opuesta (azul)' : 'Baja despacio al centro';
+      } else if (phase >= 0.5) {
+        orangeAmt = easeInOutSine(phase < 0.75 ? (phase - 0.5) / 0.25 : (1.0 - phase) / 0.25);
+        instr = phase < 0.8 ? 'Toca rodilla opuesta (naranja)' : 'Baja despacio al centro';
+      }
+
+      const setLine = (elId, x1, y1, x2, y2) => {
+        const el = document.getElementById(elId);
+        if (x1 !== null) el.setAttribute('x1', x1);
+        if (y1 !== null) el.setAttribute('y1', y1);
+        el.setAttribute('x2', x2); el.setAttribute('y2', y2);
+      };
+      const hLx = lerp(218, 282, blueAmt), hLy = lerp(134, 140, blueAmt);
+      const eLx = lerp(228, 250, blueAmt), eLy = lerp(108, 122, blueAmt);
+      const kRx = lerp(298, 286, blueAmt), kRy = lerp(168, 142, blueAmt);
+      const fRx = lerp(300, 294, blueAmt), fRy = lerp(198, 178, blueAmt);
+      const hRx = lerp(342, 278, orangeAmt), hRy = lerp(134, 140, orangeAmt);
+      const eRx = lerp(332, 310, orangeAmt), eRy = lerp(108, 122, orangeAmt);
+      const kLx = lerp(262, 274, orangeAmt), kLy = lerp(168, 142, orangeAmt);
+      const fLx = lerp(260, 266, orangeAmt), fLy = lerp(198, 178, orangeAmt);
+
+      setLine('armLUpper', null, null, eLx, eLy); setLine('armLLower', eLx, eLy, hLx, hLy);
+      document.getElementById('handL').setAttribute('cx', hLx); document.getElementById('handL').setAttribute('cy', hLy);
+      setLine('legRUpper', null, null, kRx, kRy); setLine('legRLower', kRx, kRy, fRx, fRy);
+      document.getElementById('kneeR').setAttribute('cx', kRx); document.getElementById('kneeR').setAttribute('cy', kRy);
+      setLine('armRUpper', null, null, eRx, eRy); setLine('armRLower', eRx, eRy, hRx, hRy);
+      document.getElementById('handR').setAttribute('cx', hRx); document.getElementById('handR').setAttribute('cy', hRy);
+      setLine('legLUpper', null, null, kLx, kLy); setLine('legLLower', kLx, kLy, fLx, fLy);
+      document.getElementById('kneeL').setAttribute('cx', kLx); document.getElementById('kneeL').setAttribute('cy', kLy);
+
+      const halo = document.getElementById('contactHalo');
+      if (blueAmt > 0.85) {
+        halo.setAttribute('cx', (hLx + kRx) / 2); halo.setAttribute('cy', (hLy + kRy) / 2);
+        halo.setAttribute('stroke', 'var(--blue)'); halo.setAttribute('opacity', '0.8');
+      } else if (orangeAmt > 0.85) {
+        halo.setAttribute('cx', (hRx + kLx) / 2); halo.setAttribute('cy', (hRy + kLy) / 2);
+        halo.setAttribute('stroke', 'var(--orange)'); halo.setAttribute('opacity', '0.8');
+      } else {
+        halo.setAttribute('opacity', '0');
+      }
+      instructionPill.textContent = customLabel || (state.playing ? instr : ex.readyText);
+    } else if (id === 'ocho') {
+      const cx = 280, cy = 148, A = 165, B = 52, u = phase * Math.PI * 2;
+      const rawX = cx - A * Math.sin(u), rawY = cy - B * Math.sin(2 * u);
+      document.getElementById('ochoTrackGroup').setAttribute('transform', state.mirror ? '' : 'translate(560, 0) scale(-1, 1)');
+      document.getElementById('ochoDot').setAttribute('cx', rawX.toFixed(1));
+      document.getElementById('ochoDot').setAttribute('cy', rawY.toFixed(1));
+      document.getElementById('ochoHalo').setAttribute('cx', rawX.toFixed(1));
+      document.getElementById('ochoHalo').setAttribute('cy', rawY.toFixed(1));
+
+      const visualX = state.mirror ? rawX : (560 - rawX);
+      const dx = ((visualX - 280) / A) * 5.5, dy = ((rawY - 148) / B) * 3.2;
+      document.getElementById('pupilL').setAttribute('cx', (256 + dx).toFixed(1));
+      document.getElementById('pupilL').setAttribute('cy', (37 + dy).toFixed(1));
+      document.getElementById('pupilR').setAttribute('cx', (304 + dx).toFixed(1));
+      document.getElementById('pupilR').setAttribute('cy', (37 + dy).toFixed(1));
+
+      let instr = phase < 0.48 ? 'Sigue el trazo a la izquierda' : 'Sigue el trazo a la derecha';
+      instructionPill.textContent = customLabel || (state.playing ? instr : ex.readyText);
+    } else if (id === 'globo') {
+      const t = ex.timings[state.age], totalC = t.inhale1 + t.inhale2 + t.exhale;
+      const sec = phase * totalC;
+      let r = 32, phaseName = 'Listo', secLeft = `${t.inhale1}s + ${t.inhale2}s / ${t.exhale}s`, activeBar = 0, instr = ex.readyText;
+      if (state.playing || state.isManualMode) {
+        if (sec < t.inhale1) {
+          r = lerp(32, 64, easeInOutSine(sec / t.inhale1)); phaseName = 'Inhala'; secLeft = `${(t.inhale1 - sec).toFixed(1)} s`; activeBar = 1; instr = '1. Inhala por la nariz';
+        } else if (sec < t.inhale1 + t.inhale2) {
+          r = lerp(64, 82, easeInOutSine((sec - t.inhale1) / t.inhale2)); phaseName = 'Sorbito'; secLeft = `${(t.inhale1 + t.inhale2 - sec).toFixed(1)} s`; activeBar = 2; instr = '2. Sorbito extra por nariz';
+        } else {
+          r = lerp(82, 32, easeInOutSine((sec - t.inhale1 - t.inhale2) / t.exhale)); phaseName = 'Suelta'; secLeft = `${(totalC - sec).toFixed(1)} s`; activeBar = 3; instr = '3. Suelta lento por boca';
+        }
+      }
+      document.getElementById('balloonBody').setAttribute('r', r.toFixed(1));
+      document.getElementById('balloonOuter').setAttribute('r', (r + 7).toFixed(1));
+      document.getElementById('balloonString').setAttribute('d', `M 280 ${(108 + r).toFixed(1)} Q 275 ${(154 + r * 0.2).toFixed(1)} 281 196`);
+      document.getElementById('balloonPhaseNum').textContent = phaseName;
+      document.getElementById('balloonSubText').textContent = secLeft;
+      document.getElementById('phaseBar1').setAttribute('fill', activeBar === 1 ? 'var(--blue)' : 'var(--line-soft)');
+      document.getElementById('phaseBar2').setAttribute('fill', activeBar === 2 ? 'var(--cyan)' : 'var(--line-soft)');
+      document.getElementById('phaseBar3').setAttribute('fill', activeBar === 3 ? 'var(--orange)' : 'var(--line-soft)');
+      instructionPill.textContent = customLabel || (state.playing ? instr : ex.readyText);
+    } else if (id === 'mariposa') {
+      let leftPulse = 0, rightPulse = 0, instr = ex.readyText;
+      if (phase > 0.001 && phase < 0.5) { leftPulse = Math.sin((phase / 0.5) * Math.PI); instr = 'Toque suave ala izquierda'; }
+      else if (phase >= 0.5) { rightPulse = Math.sin(((phase - 0.5) / 0.5) * Math.PI); instr = 'Toque suave ala derecha'; }
+      const lVal = state.mirror ? leftPulse : rightPulse, rVal = state.mirror ? rightPulse : leftPulse;
+      document.getElementById('wingLeftGroup').setAttribute('transform', `translate(280,134) rotate(${(-lVal * 5).toFixed(1)}) scale(${(1 + lVal * 0.09).toFixed(3)})`);
+      document.getElementById('wingRightGroup').setAttribute('transform', `translate(280,134) rotate(${(rVal * 5).toFixed(1)}) scale(${(1 + rVal * 0.09).toFixed(3)})`);
+      document.getElementById('rippleLeft').setAttribute('opacity', (lVal * 0.75).toFixed(2));
+      document.getElementById('rippleRight').setAttribute('opacity', (rVal * 0.75).toFixed(2));
+      instructionPill.textContent = customLabel || (state.playing ? instr : ex.readyText);
+    }
+  }
+
+  function getCurrentCycleSec() {
+    const ex = exercises[state.currentId];
+    const base = ex.id === 'globo' ? (ex.timings[state.age].inhale1 + ex.timings[state.age].inhale2 + ex.timings[state.age].exhale) : ex.cycleSec;
+    return (base / state.speed) * (state.calm ? 1.15 : 1.0);
+  }
+
+  function tick(ts) {
+    if (!state.playing) return;
+    if (state.lastFrameTs === null) state.lastFrameTs = ts;
+    const dt = Math.min(0.1, (ts - state.lastFrameTs) / 1000);
+    state.lastFrameTs = ts;
+    const ex = exercises[state.currentId];
+    state.elapsed += dt;
+    if (state.elapsed >= ex.duration) {
+      state.elapsed = ex.duration;
+      stopAnimation();
+      state.finished = true;
+      updateTimerVisual(0, ex.duration);
+      renderFrame(0, '¡Listo! Buen trabajo');
+      instructionPill.classList.remove('active-phase');
+      instructionPill.classList.add('done-phase');
+      stageStateText.textContent = 'Completado';
+      updatePlayButton();
+      return;
+    }
+    const cycleDur = getCurrentCycleSec();
+    state.cycleTime = (state.cycleTime + dt) % cycleDur;
+    updateTimerVisual(ex.duration - state.elapsed, ex.duration);
+    renderFrame(state.cycleTime / cycleDur);
+    state.rafId = requestAnimationFrame(tick);
+  }
+
+  function updatePlayButton() {
+    if (state.playing) playBtnText.textContent = 'Pausar';
+    else if (state.finished) playBtnText.textContent = 'Repetir demostración';
+    else if (state.elapsed > 0) playBtnText.textContent = 'Continuar demostración';
+    else playBtnText.textContent = 'Iniciar demostración';
+  }
+
+  function stopAnimation() {
+    state.playing = false;
+    state.lastFrameTs = null;
+    if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+    releaseWakeLock();
+    updatePlayButton();
+  }
+
+  function loadExercise(id, updateUrl) {
+    stopAnimation();
+    state.currentId = id;
+    state.elapsed = 0; state.cycleTime = 0; state.finished = false;
+    state.manualStepIndex = 0; state.isManualMode = false;
+    const ex = exercises[id];
+
+    if (updateUrl && window.history && window.history.replaceState) {
+      const url = new URL(window.location);
+      url.searchParams.set('ej', ex.code);
+      window.history.replaceState({}, '', url);
+    }
+
+    exButtons.forEach(b => {
+      const active = b.dataset.ex === id;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    stageZonePill.className = `stage-zone-pill ${ex.zoneClass}`;
+    stageZoneDot.style.background = ex.zone === 'Verde' ? 'var(--green)' : 'var(--orange)';
+    stageZoneText.textContent = `Ficha ${ex.code} · Zona ${ex.zone}`;
+    stageStateText.textContent = 'Detenido · Sin autoplay';
+    instructionPill.classList.remove('active-phase', 'done-phase');
+    adultGuideText.innerHTML = ex.adultGuide;
+    buildStageSVG();
+    updateStageFooter();
+    updateTimerVisual(ex.duration, ex.duration);
+    renderFrame(0, ex.readyText);
+    updatePlayButton();
+  }
+
+  exButtons.forEach(btn => btn.addEventListener('click', () => loadExercise(btn.dataset.ex, true)));
+
+  playPauseBtn.addEventListener('click', () => {
+    if (state.playing) {
+      stopAnimation();
+      instructionPill.classList.remove('active-phase');
+      stageStateText.textContent = 'En pausa';
+    } else {
+      if (state.finished) { state.elapsed = 0; state.cycleTime = 0; state.finished = false; }
+      state.isManualMode = false; state.playing = true; state.lastFrameTs = null;
+      requestWakeLock();
+      instructionPill.classList.remove('done-phase');
+      instructionPill.classList.add('active-phase');
+      stageStateText.textContent = state.speed === 0.5 ? 'En marcha · Cámara lenta' : 'En marcha';
+      updatePlayButton();
+      state.rafId = requestAnimationFrame(tick);
+    }
+  });
+
+  stepBtn.addEventListener('click', () => {
+    stopAnimation();
+    state.isManualMode = true; state.finished = false;
+    const ex = exercises[state.currentId];
+    state.manualStepIndex = (state.manualStepIndex + 1) % ex.steps.length;
+    const step = ex.steps[state.manualStepIndex];
+    stageStateText.textContent = `Paso ${state.manualStepIndex + 1} de ${ex.steps.length}`;
+    instructionPill.classList.add('active-phase');
+    renderFrame(step.phase, step.label);
+  });
+
+  resetBtn.addEventListener('click', () => loadExercise(state.currentId, false));
+
+  speedButtons.forEach(btn => btn.addEventListener('click', () => {
+    const newSpeed = parseFloat(btn.dataset.speed);
+    if (newSpeed === state.speed) return;
+    const phase = state.cycleTime / getCurrentCycleSec();
+    state.speed = newSpeed;
+    state.cycleTime = phase * getCurrentCycleSec();
+    speedButtons.forEach(b => b.classList.toggle('active', b === btn));
+  }));
+
+  ageButtons.forEach(btn => btn.addEventListener('click', () => {
+    state.age = btn.dataset.age;
+    ageButtons.forEach(b => b.classList.toggle('active', b === btn));
+    updateStageFooter();
+    if (!state.playing) renderFrame(0, exercises[state.currentId].readyText);
+  }));
+
+  mirrorToggle.addEventListener('click', () => {
+    state.mirror = !state.mirror;
+    mirrorToggle.setAttribute('aria-pressed', state.mirror ? 'true' : 'false');
+    renderFrame(state.playing ? (state.cycleTime / getCurrentCycleSec()) : 0);
+  });
+
+  calmToggle.addEventListener('click', () => {
+    state.calm = !state.calm;
+    calmToggle.setAttribute('aria-pressed', state.calm ? 'true' : 'false');
+    appRoot.setAttribute('data-calm', state.calm ? 'true' : 'false');
+  });
+
+  // Abrir directamente el ejercicio indicado por el código QR (?ej=04, ?ej=06, ?ej=08, ?ej=10)
+  const params = new URLSearchParams(window.location.search);
+  const requested = (params.get('ej') || '').toLowerCase();
+  loadExercise(qrMap[requested] || 'marcha', false);
+})();
+</script>
+</body>
+</html>
