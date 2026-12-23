@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taller-calma-v1';
+const CACHE_NAME = 'taller-calma-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -24,12 +24,22 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// La página se pide primero a la red (para recibir versiones nuevas) y, sin conexión, se usa la guardada
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).then((res) => {
+        if (res.ok) {
+          const copia = res.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copia)));
+        }
+        return res;
+      }).catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).catch(() => caches.match('./index.html'));
-    })
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
 });
